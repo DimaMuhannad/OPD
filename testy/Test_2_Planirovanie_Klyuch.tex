@@ -1,0 +1,104 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[a4paper,top=12mm,bottom=12mm,left=13mm,right=13mm]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+
+\definecolor{guapblue}{HTML}{005AAA}
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{muted}{HTML}{475569}
+\definecolor{rulegray}{HTML}{94A3B8}
+\definecolor{tint}{HTML}{F1F5F9}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \footrulewidth\hfill}}
+\newcommand{\testfooter}[2]{%
+  \fancyfoot[L]{\footnotesize\color{muted}ГУАП $\cdot$ Кафедра № 3 $\cdot$ Тест 2 «Планирование и контроль» $\cdot$ #1}%
+  \fancyfoot[R]{\footnotesize\color{muted}Стр.\ \thepage\ из #2}%
+}
+
+\newcommand{\sectionbar}[1]{%
+  \vspace{3.5pt}%
+  \noindent\colorbox{tint}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\textbf{\color{guapblue}#1}}}%
+  \vspace{2pt}\par%
+}
+
+\newcommand{\checkbox}{\raisebox{-0.2ex}{\large$\square$}\hspace{3pt}}
+
+\begin{document}
+\color{ink}
+\testfooter{ЛИСТ ПРЕПОДАВАТЕЛЯ $\cdot$ КЛЮЧ}{1}
+{\large\textbf{\color{guapblue}ТЕСТ 2 «Планирование и контроль» $\cdot$ КЛЮЧ ПРЕПОДАВАТЕЛЯ $\cdot$ НЕ РАЗДАВАТЬ}}\par
+{\footnotesize\color{muted}Максимум 30 баллов $\cdot$ зачтено от 15 $\cdot$ в БРС: результат $\div$ 3 $\cdot$ 15 минут без конспектов и телефонов}\vspace{6pt}\par
+\sectionbar{Вариант А}
+\begin{tabularx}{\textwidth}{|l|*{14}{>{\centering\arraybackslash}X|}}\hline
+\textbf{№} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} \\\hline
+\textbf{Ответ} & \textbf{б} & \textbf{в} & \textbf{г} & \textbf{а} & \textbf{в} & \textbf{б} & \textbf{а} & \textbf{в} & \textbf{г} & \textbf{б} & \textbf{а} & \textbf{г} & \textbf{в} & \textbf{б} \\\hline
+\end{tabularx}\vspace{5pt}\par
+\begin{tabularx}{\textwidth}{|C{10mm}|C{28mm}|Y|}\hline
+\textbf{№} & \textbf{Ключ (сверху вниз)} & \textbf{Правило начисления баллов} \\\hline
+15 & \textbf{Б, В, Г, А} & По 1 баллу за каждую верную строку (макс.\ 4 б). \\\hline
+16 & \textbf{Б, Г, А, В} & По 1 баллу за каждую верную строку (макс.\ 4 б). \\\hline
+17 & \textbf{а, в, г, е} & Отмечены ровно эти 4 пункта: 2 б; одна ошибка (1 лишний или 1 пропущенный): 1 б; две и больше: 0 б. \\\hline
+18 & \textbf{3, 1, 2} & Полностью верно (1 — причины, 2 — проблема, 3 — следствия): 2 б; иначе 0 б. \\\hline
+19 & \textbf{3, 1, 5, 2, 4} & Полностью верно: 2 б; одна перестановка двух соседних шагов: 1 б; иначе 0 б. \\\hline
+20 & \textbf{+2};\ \textbf{меняем план} & а) верное число со знаком (принимать «+2» / «+2 нед.», без знака минус): 1 б; б) верно обведённое решение: 1 б. \\\hline
+\end{tabularx}\vspace{6pt}\par
+\sectionbar{Вариант Б}
+\begin{tabularx}{\textwidth}{|l|*{14}{>{\centering\arraybackslash}X|}}\hline
+\textbf{№} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} \\\hline
+\textbf{Ответ} & \textbf{в} & \textbf{а} & \textbf{б} & \textbf{г} & \textbf{а} & \textbf{г} & \textbf{б} & \textbf{а} & \textbf{в} & \textbf{г} & \textbf{в} & \textbf{б} & \textbf{а} & \textbf{г} \\\hline
+\end{tabularx}\vspace{5pt}\par
+\begin{tabularx}{\textwidth}{|C{10mm}|C{28mm}|Y|}\hline
+\textbf{№} & \textbf{Ключ (сверху вниз)} & \textbf{Правило начисления баллов} \\\hline
+15 & \textbf{Г, Б, А, В} & По 1 баллу за каждую верную строку (макс.\ 4 б). \\\hline
+16 & \textbf{Г, В, Б, А} & По 1 баллу за каждую верную строку (макс.\ 4 б). \\\hline
+17 & \textbf{б, в, г, е} & Отмечены ровно эти 4 пункта: 2 б; одна ошибка (1 лишний или 1 пропущенный): 1 б; две и больше: 0 б. \\\hline
+18 & \textbf{2, 3, 1} & Полностью верно (1 — причины, 2 — проблема, 3 — следствия): 2 б; иначе 0 б. \\\hline
+19 & \textbf{4, 2, 1, 5, 3} & Полностью верно: 2 б; одна перестановка двух соседних шагов: 1 б; иначе 0 б. \\\hline
+20 & \textbf{+1};\ \textbf{держим план} & а) верное число со знаком (принимать «+1» / «+1 нед.», без знака минус): 1 б; б) верно обведённое решение: 1 б. \\\hline
+\end{tabularx}\vspace{6pt}\par
+\sectionbar{Пояснение к заданию 20 и соответствие номеров Части 1 (А $\leftrightarrow$ Б)}
+\textbf{Вариант А, № 20:} Отклонение = факт $-$ план = 6 $-$ 4 = +2 нед. Оно больше буфера (1 нед.), поэтому план держать нельзя — «меняем план».\par
+\textbf{Вариант Б, № 20:} Отклонение = факт $-$ план = 4 $-$ 3 = +1 нед. Оно помещается в буфер (2 нед.), поэтому тратим 1 неделю буфера — «держим план».\vspace{4pt}\par
+\textbf{Соответствие тем (номер вопроса в варианте А $\rightarrow$ номер в варианте Б):}\par\vspace{2pt}
+\begin{tabularx}{\textwidth}{|C{9mm}|C{9mm}|Y|}\hline
+\textbf{А} & \textbf{Б} & \textbf{Тема вопроса} \\\hline
+1 & 5 & Занятие 5 $\cdot$ Содержание проекта \\\hline
+2 & 9 & Занятие 5 $\cdot$ Дерево проблем \\\hline
+3 & 7 & Занятие 6 $\cdot$ WBS \\\hline
+4 & 13 & Занятие 6 $\cdot$ Правило 100 \% \\\hline
+5 & 3 & Занятие 6 $\cdot$ Пакет работ \\\hline
+6 & 11 & Занятие 7 $\cdot$ Зависимости работ \\\hline
+7 & 1 & Занятие 7 $\cdot$ Критический путь \\\hline
+8 & 14 & Занятие 7 $\cdot$ Буфер времени \\\hline
+9 & 8 & Занятие 8 $\cdot$ Формулировка риска \\\hline
+10 & 4 & Занятие 8 $\cdot$ Ответ на риск \\\hline
+11 & 12 & Занятие 8 $\cdot$ Кошелёк часов \\\hline
+12 & 2 & Занятие 9 $\cdot$ Стадии команды по Такману \\\hline
+13 & 10 & Занятие 9 $\cdot$ Журнал проекта \\\hline
+14 & 6 & Занятие 9 $\cdot$ Управление изменениями \\\hline
+\end{tabularx}\par
+\end{document}

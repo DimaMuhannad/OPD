@@ -114,16 +114,16 @@ const sumTable = table(SUMC, [
   tr([...criteria.map((c, j) => cell([para("")], SUMC[j])), cell([para("")], SUMC[7], { borders: box(thick) })], 620),
 ]);
 const linedBox = (heading, hint, lines, w = PAGE_W, opt = false) => table([w], [
-  tr([cell([para([run(heading, { bold: true, size: 18, color: opt ? MUTE : INK }), ...(opt ? [run("  "), OPT()] : []), run("   " + hint, { size: 14, italic: true, color: MUTE })])], w, { borders: { ...box(none), bottom: thin } })], 300),
+  tr([cell([para([run(heading, { bold: true, size: 18, color: opt ? MUTE : INK }), ...(opt ? [run("  "), OPT()] : [])]), para([run(hint, { size: 14, italic: true, color: MUTE })], { before: 30 })], w, { borders: { ...box(none), bottom: thin } })], 300),
   ...Array.from({ length: lines }, () => tr([cell([para("")], w, { borders: { ...box(none), bottom: { style: BorderStyle.DOTTED, size: 6, color: MUTE } } })], 420, HeightRule.EXACT)),
 ]);
 const HALF = Math.floor(PAGE_W / 2) - 120;
 const twoBoxes = new Table({
   width: { size: PAGE_W, type: WidthType.DXA }, layout: TableLayoutType.FIXED, columnWidths: [HALF, PAGE_W - 2 * HALF, HALF],
   rows: [new TableRow({ children: [
-    new TableCell({ width: { size: HALF, type: WidthType.DXA }, borders: box(none), children: [linedBox("Что сильное", "что стоит сохранить", 5, HALF, true)] }),
+    new TableCell({ width: { size: HALF, type: WidthType.DXA }, borders: box(none), children: [linedBox("Лучшее в защите", "что команде стоит сохранить; например: «показали работающий прототип», «честно сверили результат с паспортом»", 4, HALF, true)] }),
     new TableCell({ width: { size: PAGE_W - 2 * HALF, type: WidthType.DXA }, borders: box(none), children: [para("")] }),
-    new TableCell({ width: { size: HALF, type: WidthType.DXA }, borders: box(none), children: [linedBox("Что развивать", "один-два шага", 5, HALF, true)] }),
+    new TableCell({ width: { size: HALF, type: WidthType.DXA }, borders: box(none), children: [linedBox("Совет команде на будущее", "один-два конкретных шага; например: «проверить на пяти пользователях», «подготовить запасной слайд с замерами»", 4, HALF, true)] }),
   ] })],
 });
 

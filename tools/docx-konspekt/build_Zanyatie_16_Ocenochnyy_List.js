@@ -59,6 +59,9 @@ const cell = (children, w, o = {}) => new TableCell({
 const table = (cols, rows) => new Table({ width: { size: cols.reduce((a, b) => a + b, 0), type: WidthType.DXA }, layout: TableLayoutType.FIXED, columnWidths: cols, rows });
 const tr = (cells, h, rule = HeightRule.ATLEAST) => new TableRow({ height: { value: h, rule }, children: cells, cantSplit: true });
 const line = (label, width = 38) => [run(label + " ", { bold: true, size: 19 }), run("_".repeat(width), { size: 19, color: MUTE })];
+// Необязательное поле: серая плашка «по желанию», подпись поля — серым
+const OPT = () => new TextRun({ text: " по желанию ", font: FONT, size: 13, italics: true, color: INK, shading: { type: ShadingType.CLEAR, color: "auto", fill: "D9D9D9" } });
+const optLine = (label, width = 38) => [run(label + " ", { bold: true, size: 19, color: MUTE }), OPT(), run(" " + "_".repeat(width), { size: 19, color: MUTE })];
 
 // Таблица критериев: критерий | максимум | середина | 0 | балл
 const COLS = [2250, 2700, 2450, 2050]; COLS.push(PAGE_W - COLS.reduce((a, b) => a + b, 0));
@@ -80,7 +83,7 @@ const title = (t, sub) => [
   para([run(sub, { size: 16, italic: true, color: MUTE })], { after: 100 }),
 ];
 const fieldsTable = table([PAGE_W / 2, PAGE_W / 2], [
-  tr([cell([para(line("Команда:", 32))], PAGE_W / 2, { borders: box(none) }), cell([para(line("Проект:", 33))], PAGE_W / 2, { borders: box(none) })], 380),
+  tr([cell([para(line("Команда:", 32))], PAGE_W / 2, { borders: box(none) }), cell([para(optLine("Проект:", 23))], PAGE_W / 2, { borders: box(none) })], 380),
   tr([cell([para(line("Член жюри:", 30))], PAGE_W / 2, { borders: box(none) }), cell([para(line("Дата:", 35))], PAGE_W / 2, { borders: box(none) })], 380),
 ]);
 const infoBox = (heading, items) => table([PAGE_W], [tr([cell([
@@ -90,6 +93,8 @@ const infoBox = (heading, items) => table([PAGE_W], [tr([cell([
 
 const front = [
   ...title("Оценочный бланк защиты проекта", "Заполняет каждый член жюри на каждую команду · лицевая сторона: критерии 1–4 · обратная: критерии 5–7 и итог"),
+  para([run("Обязательно: ", { bold: true, size: 16 }), run("команда, член жюри, дата, баллы по семи критериям, итог, подпись.   ", { size: 16 }),
+    OPT(), run("  — необязательные поля, для обратной связи команде.", { size: 16, color: MUTE })], { after: 100 }),
   fieldsTable,
   para("", { after: 80 }),
   infoBox("Как проходит защита", bullets("Как проходит защита")),
@@ -108,17 +113,17 @@ const sumTable = table(SUMC, [
   cell([para([run("Итого", { bold: true, size: 18 })], { align: AlignmentType.CENTER }), para([run("из 50", { size: 13, color: MUTE })], { align: AlignmentType.CENTER })], SUMC[7], { fill: FILL })], 420),
   tr([...criteria.map((c, j) => cell([para("")], SUMC[j])), cell([para("")], SUMC[7], { borders: box(thick) })], 620),
 ]);
-const linedBox = (heading, hint, lines, w = PAGE_W) => table([w], [
-  tr([cell([para([run(heading, { bold: true, size: 18 }), run("   " + hint, { size: 14, italic: true, color: MUTE })])], w, { borders: { ...box(none), bottom: thin } })], 300),
+const linedBox = (heading, hint, lines, w = PAGE_W, opt = false) => table([w], [
+  tr([cell([para([run(heading, { bold: true, size: 18, color: opt ? MUTE : INK }), ...(opt ? [run("  "), OPT()] : []), run("   " + hint, { size: 14, italic: true, color: MUTE })])], w, { borders: { ...box(none), bottom: thin } })], 300),
   ...Array.from({ length: lines }, () => tr([cell([para("")], w, { borders: { ...box(none), bottom: { style: BorderStyle.DOTTED, size: 6, color: MUTE } } })], 420, HeightRule.EXACT)),
 ]);
 const HALF = Math.floor(PAGE_W / 2) - 120;
 const twoBoxes = new Table({
   width: { size: PAGE_W, type: WidthType.DXA }, layout: TableLayoutType.FIXED, columnWidths: [HALF, PAGE_W - 2 * HALF, HALF],
   rows: [new TableRow({ children: [
-    new TableCell({ width: { size: HALF, type: WidthType.DXA }, borders: box(none), children: [linedBox("Что сильное", "что стоит сохранить", 5, HALF)] }),
+    new TableCell({ width: { size: HALF, type: WidthType.DXA }, borders: box(none), children: [linedBox("Что сильное", "что стоит сохранить", 5, HALF, true)] }),
     new TableCell({ width: { size: PAGE_W - 2 * HALF, type: WidthType.DXA }, borders: box(none), children: [para("")] }),
-    new TableCell({ width: { size: HALF, type: WidthType.DXA }, borders: box(none), children: [linedBox("Что развивать", "один-два конкретных шага", 5, HALF)] }),
+    new TableCell({ width: { size: HALF, type: WidthType.DXA }, borders: box(none), children: [linedBox("Что развивать", "один-два шага", 5, HALF, true)] }),
   ] })],
 });
 
@@ -130,12 +135,12 @@ const back = [
   para([run("Итог по критериям", { bold: true, size: 20 })], { after: 60 }),
   sumTable,
   para("", { after: 140 }),
-  linedBox("Вопросы команде", "запишите до или во время выступления; задайте хотя бы по одному вопросу каждому участнику", 5),
+  linedBox("Вопросы команде", "заметки для себя; задайте хотя бы по одному вопросу каждому участнику", 5, PAGE_W, true),
   para("", { after: 140 }),
   twoBoxes,
   para("", { after: 220 }),
   para([run("Подпись члена жюри ", { bold: true, size: 19 }), run("____________________", { size: 19, color: MUTE }),
-    run("      Расшифровка ", { bold: true, size: 19 }), run("______________________________", { size: 19, color: MUTE })]),
+    run("      Расшифровка ", { bold: true, size: 19, color: MUTE }), OPT(), run(" ______________________", { size: 19, color: MUTE })]),
 ];
 
 const doc = new Document({

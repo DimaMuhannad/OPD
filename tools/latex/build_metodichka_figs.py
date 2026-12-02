@@ -3,7 +3,7 @@
 Генератор векторных PDF-схем (Рис. 3, 4, 6) для методических указаний ГУАП (Кафедра № 3).
 
 Выходные файлы (в zanyatiya/img/):
-  - mu_fig3_pitch_closing.pdf  (172 x 70 мм) — Рис. 3. Анатомия 6-минутного выступления и 4 опоры закрытия
+  - mu_fig3_pitch_closing.pdf  (172 x 66 мм) — Рис. 3. Семь минут защиты: восемь слайдов, время и критерии бланка жюри
   - mu_fig4_grants_budget.pdf  (172 x 74 мм) — Рис. 4. Карта грантовых программ и смета «Студенческий стартап»
   - mu_fig6_pert_evm.pdf       (172 x 74 мм) — Рис. 6. Оценка PERT (пакет 1.1) и освоенный объём EVM (нед. 3)
 
@@ -57,7 +57,7 @@ def configure_rc() -> None:
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
         "font.family": "sans-serif",
-        "font.sans-serif": ["Arial"],
+        "font.sans-serif": ["Arial", "Liberation Sans"],
         "axes.unicode_minus": True,
         "text.color": DK2,
         "axes.labelcolor": DK2,
@@ -99,227 +99,102 @@ def pchip_interp(x_k: np.ndarray, y_k: np.ndarray, x_eval: np.ndarray) -> np.nda
 
 
 # ===========================================================================
-# РИС. 3. Анатомия шестиминутного выступления (8 слайдов) и 4 опоры закрытия
+# РИС. 3. Семь минут защиты: восемь слайдов, время и критерии бланка жюри
 # ===========================================================================
+PITCH_SLIDES = [
+    # (№, название, секунды, критерии бланка)
+    (1, "Титул\nи команда", 20, "6"),
+    (2, "Проблема\nи для кого", 40, "1"),
+    (3, "Цель\nи границы", 45, "1 · 2"),
+    (4, "Решение\nи аналоги", 50, "2"),
+    (5, "Результат\nи проверка", 90, "3"),
+    (6, "Проба\nна пользо-\nвателях", 40, "3"),
+    (7, "Трудности:\nплан / факт", 60, "4"),
+    (8, "Опыт\nи развитие", 45, "5"),
+]
+PITCH_TALK_S = 7 * 60
+
+
 def build_fig3() -> Path:
-    W, H = 172.0, 70.0
+    W, H = 172.0, 66.0
     fig = plt.figure(figsize=(W * MM, H * MM), dpi=300)
     fig.patch.set_facecolor(WHITE)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
 
-    canvas = fig.add_axes([0, 0, 1, 1])
-    canvas.set_xlim(0, W)
-    canvas.set_ylim(0, H)
-    canvas.axis("off")
+    total = sum(s for _, _, s, _ in PITCH_SLIDES)
+    assert total <= PITCH_TALK_S, "раскладка не помещается в регламент"
 
-    # Заголовок верхней панели + компактная однострочная легенда справа (полностью вне поля графика!)
-    canvas.text(
-        1.5, 67.3,
-        "А. Анатомия 6-минутного выступления (8 слайдов)",
-        fontsize=8.6, fontweight="bold", color=DK2, va="center", ha="left",
-    )
-    # Элемент легенды 1: Визуальный питч
-    canvas.plot([101.5, 108.5], [67.3, 67.3], color=BLUE, lw=1.9, ls="-", zorder=4)
-    canvas.scatter([105.0], [67.3], s=22, marker="o", facecolor=BLUE, edgecolor=WHITE, lw=0.6, zorder=5)
-    canvas.text(109.7, 67.3, "Визуальный питч", fontsize=7.8, color=DK2, va="center", ha="left")
+    ax.text(1.5, 63.2, "Выступление — 7 минут", fontsize=8.6, fontweight="bold", color=DK2, va="center")
+    ax.text(170.5, 63.2, "Вопросы — 5 минут", fontsize=8.6, fontweight="bold", color=DK2, va="center", ha="right")
+    ax.plot([1.5, 170.5], [60.9, 60.9], color=tint(BLUE, 0.35), lw=0.7)
 
-    # Элемент легенды 2: «Стена текста»
-    canvas.plot([138.0, 145.0], [67.3, 67.3], color=RED, lw=1.45, ls="--", zorder=4)
-    canvas.scatter([141.5], [67.3], s=22, marker="x", color=RED, lw=1.25, zorder=5)
-    canvas.text(146.2, 67.3, "«Стена текста»", fontsize=7.8, color=DK2, va="center", ha="left")
+    # Карточки слайдов: равная ширина, чтобы читались подписи
+    x0, x1, gap = 1.5, 137.0, 1.3
+    cw = (x1 - x0 - gap * 7) / 8
+    cy, ch = 35.5, 22.5
+    centers = []
+    for k, (n, name, sec, crit) in enumerate(PITCH_SLIDES):
+        cx = x0 + k * (cw + gap)
+        key = n == 5  # главный слайд — показ результата
+        ax.add_patch(FancyBboxPatch(
+            (cx, cy), cw, ch, boxstyle="round,pad=0,rounding_size=1.2",
+            fc=tint(BLUE, 0.16) if key else WHITE, ec=BLUE if key else DK2, lw=1.6 if key else 0.7, zorder=2))
+        ax.text(cx + 1.4, cy + ch - 2.6, str(n), fontsize=9.5, fontweight="bold", color=BLUE if key else DK2, va="center")
+        ax.text(cx + cw / 2, cy + ch / 2 + 0.6, name, fontsize=6.6, color=DK2, va="center", ha="center", linespacing=1.15)
+        lab = f"{sec // 60} мин {sec % 60} с" if sec >= 60 and sec % 60 else (f"{sec // 60} мин" if sec >= 60 else f"{sec} с")
+        ax.text(cx + cw / 2, cy + 2.4, lab, fontsize=7.2, fontweight="bold", color=DK2, va="center", ha="center")
+        centers.append(cx + cw / 2)
 
-    canvas.plot([1.5, 170.5], [65.1, 65.1], color=tint(BLUE, 0.35), lw=0.7)
+    # Карточка вопросов
+    qx, qw = 140.0, 30.5
+    ax.add_patch(FancyBboxPatch((qx, cy), qw, ch, boxstyle="round,pad=0,rounding_size=1.2", fc=DK2, ec=DK2, lw=0.7, zorder=2))
+    ax.text(qx + qw / 2, cy + ch - 4.2, "Вопросы жюри", fontsize=7.8, fontweight="bold", color=WHITE, ha="center", va="center")
+    ax.text(qx + qw / 2, cy + ch / 2 - 0.4, "каждому участнику —\nхотя бы один вопрос;\nзапасные слайды\nс замерами", fontsize=6.3,
+            color=WHITE, ha="center", va="center", linespacing=1.15)
+    ax.text(qx + qw / 2, cy + 2.4, "5 мин", fontsize=7.2, fontweight="bold", color=WHITE, ha="center", va="center")
 
-    # График кривой внимания (отступы слева 14.2 мм и справа 6.3 мм -> 0 обрезки осей и меток!)
-    ax_x0, ax_y0, ax_w, ax_h = 14.2, 39.2, 151.5, 24.4
-    ax = fig.add_axes(mm_rect(W, H, ax_x0, ax_y0, ax_w, ax_h))
-    ax.set_facecolor(WHITE)
-    ax.set_xlim(0.0, 6.0)
-    ax.set_ylim(0.0, 114.0)
+    # Шкала времени: доли пропорциональны секундам; запас — штриховкой
+    ry, rh = 24.0, 4.2
+    scale = (x1 - x0) / PITCH_TALK_S
+    t = 0
+    for k, (n, _, sec, _) in enumerate(PITCH_SLIDES):
+        sx = x0 + t * scale
+        ax.add_patch(Rectangle((sx, ry), sec * scale, rh, fc=BLUE if n == 5 else tint(BLUE, 0.55 if k % 2 else 0.30),
+                               ec=WHITE, lw=0.6, zorder=2))
+        ax.text(sx + sec * scale / 2, ry + rh / 2, str(n), fontsize=6.4, fontweight="bold",
+                color=WHITE if n == 5 or k % 2 else DK2, ha="center", va="center", zorder=3)
+        # связь карточки с её долей шкалы
+        ax.plot([centers[k], sx + sec * scale / 2], [cy, ry + rh], color=tint(DK2, 0.45), lw=0.5, zorder=1)
+        t += sec
+    bx = x0 + t * scale
+    ax.add_patch(Rectangle((bx, ry), (PITCH_TALK_S - t) * scale, rh, fc=WHITE, ec=DK2, lw=0.6, hatch="////", zorder=2))
+    ax.annotate("запас 30 с", xy=(bx + (PITCH_TALK_S - t) * scale / 2, ry), xytext=(bx - 4.0, ry - 4.6),
+                fontsize=6.4, color=DK2, ha="center", va="center",
+                arrowprops=dict(arrowstyle="-", color=DK2, lw=0.5))
+    for m in range(0, 8):
+        mx = x0 + m * 60 * scale
+        ax.plot([mx, mx], [ry - 0.8, ry], color=DK2, lw=0.5)
+        ax.text(mx, ry - 2.2, f"{m}", fontsize=6.2, color=DK2, ha="center", va="center")
+    ax.text(x0 + 3.2 * 60 * scale, ry - 4.6, "минуты", fontsize=6.2, color=tint(DK2, 0.7), ha="center", va="center")
+    # шкала вопросов — сплошная тёмная полоса
+    ax.add_patch(Rectangle((qx, ry), qw, rh, fc=DK2, ec=DK2, lw=0.6, zorder=2))
 
-    for yv in (25, 50, 75, 100):
-        ax.axhline(yv, color=tint(DK2, 0.14), lw=0.5, ls=":", zorder=0)
-    for xv in range(1, 6):
-        ax.axvline(xv, color=tint(DK2, 0.12), lw=0.5, ls=":", zorder=0)
-
-    t = np.linspace(0.0, 6.0, 400)
-    good_knots_t = np.array([0.0, 0.36, 0.85, 1.25, 1.85, 2.65, 3.45, 4.25, 4.95, 5.55, 6.0])
-    good_knots_y = np.array([62,  91,   79,   71,   90,   96,   86,   78,   75,   87,   84], dtype=float)
-    y_good = pchip_interp(good_knots_t, good_knots_y, t)
-
-    bad_knots_t = np.array([0.0, 0.36, 0.90, 1.60, 2.50, 3.60, 4.70, 5.50, 6.0])
-    bad_knots_y = np.array([60,  79,   53,   33,   23,   21,   25,   37,   45], dtype=float)
-    y_bad = pchip_interp(bad_knots_t, bad_knots_y, t)
-
-    mask_risk = (t >= 0.90) & (t <= 5.45)
-    ax.fill_between(
-        t[mask_risk], y_bad[mask_risk], y_good[mask_risk],
-        facecolor=tint(RED, 0.10), edgecolor=tint(RED, 0.45),
-        hatch="///", lw=0.0, zorder=1,
-    )
-
-    ax.plot(t, y_good, color=BLUE, lw=2.0, ls="-", zorder=3)
-    ax.plot(t, y_bad, color=RED, lw=1.45, ls="--", zorder=3)
-
-    ax.scatter([0.36, 2.65, 5.55], [91, 96, 87], s=26, marker="o",
-               facecolor=BLUE, edgecolor=WHITE, linewidth=0.7, zorder=4)
-    bx_pts = np.array([1.85, 3.60, 4.70])
-    ax.scatter(bx_pts, pchip_interp(bad_knots_t, bad_knots_y, bx_pts),
-               s=26, marker="x", color=RED, linewidth=1.3, zorder=4)
-
-    # Подписи пиков (с чистым воздухом над кривой)
-    ax.text(
-        0.50, 102.5, "Пик 1: крючок", fontsize=7.9, fontweight="bold", color=DK2,
-        va="center", ha="left",
-        bbox=dict(boxstyle="round,pad=0.14", fc=WHITE, ec="none", alpha=0.88), zorder=5,
-    )
-    ax.text(
-        2.75, 106.5, "Пик 2: показ прототипа и графика ±6,8 %", fontsize=7.9, fontweight="bold", color=DK2,
-        va="center", ha="center",
-        bbox=dict(boxstyle="round,pad=0.14", fc=WHITE, ec="none", alpha=0.88), zorder=5,
-    )
-    ax.text(
-        5.55, 98.5, "Финал", fontsize=7.8, fontweight="bold", color=DK2,
-        va="center", ha="center",
-        bbox=dict(boxstyle="round,pad=0.12", fc=WHITE, ec="none", alpha=0.88), zorder=5,
-    )
-
-    # Выноска зоны риска с видимым древком стрелки
-    ax.annotate(
-        "Зона риска: просадка внимания при «стене текста»",
-        xy=(3.45, 25.0), xytext=(3.45, 57.0),
-        ha="center", va="center", fontsize=7.8, fontweight="bold", color=DK2,
-        bbox=dict(boxstyle="round,pad=0.22", fc=WHITE, ec=RED, lw=0.8, ls="--"),
-        arrowprops=dict(arrowstyle="-|>", mutation_scale=9.5, color=RED, lw=1.05, shrinkA=2, shrinkB=2),
-        zorder=6,
-    )
-
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.set_xticks([0, 1, 2, 3, 4, 5, 6])
-    ax.set_xticklabels(["0", "1", "2", "3", "4", "5", "6 мин"], fontsize=8.0)
-    ax.tick_params(axis="x", length=2.5, pad=1.5)
-    ax.set_yticks([20, 60, 96])
-    ax.set_yticklabels(["Низ.", "Сред.", "Пик"], fontsize=7.8)
-    ax.tick_params(axis="y", length=2.5, pad=2.0)
-    ax.set_ylabel("Внимание", fontsize=8.0, fontweight="bold", labelpad=2.5)
-
-    # -----------------------------------------------------------------------
-    # Полоса из 8 слайдов, строго выровненная по 0..6 мин (y = 22.8..34.4 мм)
-    # -----------------------------------------------------------------------
-    slides = [
-        (0.00, 0.68, "1.\nКрючок",            tint(BLUE, 0.14),   BLUE,   None,   "-",  1.0,  False),
-        (0.68, 1.42, "2. Цель\nи границы",     tint(DK2, 0.07),    DK2,    None,   "-",  0.85, False),
-        (1.42, 2.24, "3.\nПрототип",           tint(GREEN, 0.13),  GREEN,  None,   "-",  1.1,  True),
-        (2.24, 3.12, "4. График\n±6,8 %",      tint(GREEN, 0.11),  GREEN,  "///",  "-",  1.0,  False),
-        (3.12, 3.98, "5. Проба у\nвладельцев", tint(BLUE, 0.10),   BLUE,   "...",  "-",  0.9,  False),
-        (3.98, 4.66, "6. План\nи факт",        tint(ORANGE, 0.14), ORANGE, None,   "--", 0.95, False),
-        (4.66, 5.34, "7. Ограни-\nчения",      tint(RED, 0.10),    RED,    "\\\\", "--", 0.95, False),
-        (5.34, 6.00, "8. След.\nшаг",          tint(BLUE, 0.16),   DK2,    None,   "-",  1.05, True),
-    ]
-
-    bar_y = 22.8
-    bar_h = 11.4
-    canvas.text(12.8, bar_y + bar_h / 2.0, "Слайды\n1–8", fontsize=7.9, fontweight="bold",
-                color=DK2, va="center", ha="right")
-
-    for t0, t1, lbl, fc, ec, htc, ls, lw, is_double in slides:
-        x_left = ax_x0 + (t0 / 6.0) * ax_w + 0.35
-        w_box = ((t1 - t0) / 6.0) * ax_w - 0.70
-        rect = FancyBboxPatch(
-            (x_left, bar_y), w_box, bar_h,
-            boxstyle="round,pad=0.0,rounding_size=1.1",
-            facecolor=fc, edgecolor=ec, linewidth=lw, linestyle=ls, zorder=2,
-        )
-        canvas.add_patch(rect)
-        if htc:
-            hrect = FancyBboxPatch(
-                (x_left, bar_y), w_box, bar_h,
-                boxstyle="round,pad=0.0,rounding_size=1.1",
-                facecolor="none", edgecolor=tint(ec, 0.45), linewidth=0.0, hatch=htc, zorder=2.2,
-            )
-            canvas.add_patch(hrect)
-            bdr = FancyBboxPatch(
-                (x_left, bar_y), w_box, bar_h,
-                boxstyle="round,pad=0.0,rounding_size=1.1",
-                facecolor="none", edgecolor=ec, linewidth=lw, linestyle=ls, zorder=2.5,
-            )
-            canvas.add_patch(bdr)
-        if is_double:
-            inner = FancyBboxPatch(
-                (x_left + 0.85, bar_y + 0.85), w_box - 1.70, bar_h - 1.70,
-                boxstyle="round,pad=0.0,rounding_size=0.7",
-                facecolor="none", edgecolor=ec, linewidth=0.55, linestyle="-", zorder=2.6,
-            )
-            canvas.add_patch(inner)
-
-        txt_bbox = dict(boxstyle="round,pad=0.10", fc=WHITE, ec="none", alpha=0.82) if htc else None
-        canvas.text(
-            x_left + w_box / 2.0, bar_y + bar_h / 2.0, lbl,
-            fontsize=7.7, fontweight="bold" if is_double else "normal",
-            color=DK2, va="center", ha="center", linespacing=1.12,
-            bbox=txt_bbox, zorder=4,
-        )
-
-    # -----------------------------------------------------------------------
-    # Нижняя полоса: 4 опоры закрытия проекта (y = 2.0..19.8 мм)
-    # -----------------------------------------------------------------------
-    canvas.text(
-        1.5, 19.2,
-        "Б. Четыре опоры закрытия проекта",
-        fontsize=8.6, fontweight="bold", color=DK2, va="center", ha="left",
-    )
-    canvas.plot([1.5, 170.5], [17.1, 17.1], color=tint(GREEN, 0.40), lw=0.7)
-
-    # (маркер, сдвиг маркера от центра карточки влево в мм, заголовок, подпись, fc, ec, ls, double, strip)
-    pillars = [
-        ("o", 13.8, "1. Самоприёмка",     "критерии «да / нет»",  tint(BLUE, 0.10),   BLUE,   "-",  False, None),
-        ("s",  9.8, "2. Отчёт",           "5–7 стр., факты и ТЗ", tint(DK2, 0.06),    DK2,    "--", False, "///"),
-        ("^", 15.8, "3. Защита и ответы", "6 мин + вопросы",      tint(GREEN, 0.11),  GREEN,  "-",  True,  None),
-        ("D", 15.6, "4. Уроки в журнале", "выводы на будущее",    tint(ORANGE, 0.12), ORANGE, "-",  False, "..."),
-    ]
-    gap = 4.6
-    card_w = (169.0 - 3 * gap) / 4.0  # 38.8 мм
-    card_h = 13.4
-    card_y = 2.0
-
-    for i, (mk, mk_off, title, sub, fc, ec, ls, is_double, strip_h) in enumerate(pillars):
-        cx = 1.5 + i * (card_w + gap)
-        box = FancyBboxPatch(
-            (cx, card_y), card_w, card_h,
-            boxstyle="round,pad=0.0,rounding_size=1.4",
-            facecolor=fc, edgecolor=ec, linewidth=1.1, linestyle=ls, zorder=2,
-        )
-        canvas.add_patch(box)
-        if is_double:
-            inb = FancyBboxPatch(
-                (cx + 0.95, card_y + 0.95), card_w - 1.9, card_h - 1.9,
-                boxstyle="round,pad=0.0,rounding_size=0.9",
-                facecolor="none", edgecolor=ec, linewidth=0.55, zorder=2.5,
-            )
-            canvas.add_patch(inb)
-        if strip_h:
-            strip = Rectangle(
-                (cx + 0.6, card_y + 0.6), 2.5, card_h - 1.2,
-                facecolor="none", edgecolor=tint(ec, 0.55), hatch=strip_h, lw=0.0, zorder=2.4,
-            )
-            canvas.add_patch(strip)
-
-        inner_cx = cx + (card_w + 2.4) / 2.0 if strip_h else cx + card_w / 2.0
-        # Плотная связка векторного маркера и заголовка по центру карточки
-        canvas.scatter([inner_cx - mk_off + 1.2], [card_y + 9.2], s=24, marker=mk,
-                       facecolor=ec, edgecolor=WHITE, linewidth=0.55, zorder=4)
-        canvas.text(inner_cx + 1.6, card_y + 9.1, title, fontsize=8.0, fontweight="bold",
-                    color=DK2, va="center", ha="center", zorder=4)
-        canvas.text(inner_cx, card_y + 4.0, sub, fontsize=7.9, color=DK1, va="center", ha="center", zorder=4)
-
-        if i < 3:
-            arr = FancyArrowPatch(
-                (cx + card_w + 0.4, card_y + card_h / 2.0),
-                (cx + card_w + gap - 0.4, card_y + card_h / 2.0),
-                arrowstyle="-|>", mutation_scale=8.5,
-                color=DK2, lw=1.2, zorder=4,
-            )
-            canvas.add_patch(arr)
+    # Критерии бланка под карточками
+    ax.text(1.5, 12.6, "Критерий бланка:", fontsize=6.6, color=DK2, va="center", fontweight="bold")
+    for k, (n, _, _, crit) in enumerate(PITCH_SLIDES):
+        ax.add_patch(FancyBboxPatch((centers[k] - 5.2, 6.9), 10.4, 3.6, boxstyle="round,pad=0,rounding_size=1.6",
+                                    fc=WHITE, ec=BLUE, lw=0.7, zorder=2))
+        ax.text(centers[k], 8.7, crit, fontsize=6.8, fontweight="bold", color=BLUE, ha="center", va="center", zorder=3)
+    ax.add_patch(FancyBboxPatch((qx + qw / 2 - 5.2, 6.9), 10.4, 3.6, boxstyle="round,pad=0,rounding_size=1.6",
+                                fc=WHITE, ec=BLUE, lw=0.7, zorder=2))
+    ax.text(qx + qw / 2, 8.7, "7", fontsize=6.8, fontweight="bold", color=BLUE, ha="center", va="center", zorder=3)
+    # критерий 6 — всё выступление
+    ax.annotate("", xy=(x0, 3.2), xytext=(x1, 3.2), arrowprops=dict(arrowstyle="|-|,widthA=0.25,widthB=0.25", color=DK2, lw=0.6, shrinkA=0, shrinkB=0))
+    ax.text((x0 + x1) / 2, 3.2, "  критерий 6 «подача и регламент» — всё выступление  ", fontsize=6.5, color=DK2,
+            ha="center", va="center", bbox=dict(boxstyle="square,pad=0.1", fc=WHITE, ec="none"))
 
     out = IMG_DIR / "mu_fig3_pitch_closing.pdf"
     fig.savefig(out, format="pdf", bbox_inches=None)
@@ -700,8 +575,12 @@ def build_fig6() -> Path:
 
 
 def main() -> None:
+    """Без аргументов — все рисунки; с аргументами — только названные: fig3 fig4 fig6."""
+    import sys
     configure_rc()
-    paths = [build_fig3(), build_fig4(), build_fig6()]
+    builders = {"fig3": build_fig3, "fig4": build_fig4, "fig6": build_fig6}
+    names = sys.argv[1:] or list(builders)
+    paths = [builders[n]() for n in names]
     for p in paths:
         print(f"OK: {p} ({p.stat().st_size:,} bytes)")
 

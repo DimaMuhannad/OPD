@@ -34,7 +34,7 @@ FIGURES = {
     "fig3": (
         "pdf",
         "img/mu_fig3_pitch_closing.pdf",
-        "Рис. 3. Анатомия шестиминутного выступления (восемь слайдов) и четыре опоры закрытия проекта",
+        "Рис. 3. Семь минут защиты: восемь слайдов, время на каждый и критерии оценочного бланка, которые они закрывают; затем пять минут вопросов",
     ),
     "fig4": (
         "pdf",
@@ -60,9 +60,12 @@ PREAMBLE = r"""\documentclass[10pt,a4paper]{article}
 \usepackage{polyglossia}
 \setdefaultlanguage{russian}
 \setotherlanguage{english}
-\setmainfont{Arial}
-\setsansfont{Arial}
-\setmonofont{Consolas}[Scale=0.88]
+% Arial и Consolas, где они установлены; иначе метрически совместимые замены (Linux без шрифтов Microsoft)
+\IfFontExistsTF{Arial}{\setmainfont{Arial}\setsansfont{Arial}}{\setmainfont{Liberation Sans}\setsansfont{Liberation Sans}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=0.88]}{\setmonofont{DejaVu Sans Mono}[Scale=0.82]}
+% В Liberation Sans нет знака рубля — берём его из DejaVu Sans (только при замене Arial)
+\usepackage{newunicodechar}
+\IfFontExistsTF{Arial}{}{\IfFontExistsTF{DejaVu Sans}{\newfontfamily\rublefont{DejaVu Sans}[Scale=0.92]\newunicodechar{₽}{{\rublefont ₽}}}{}}
 
 \usepackage{xcolor}
 \definecolor{guapblue}{HTML}{005AAA}

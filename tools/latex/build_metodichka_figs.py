@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """
-Генератор векторных PDF-схем (Рис. 3, 4, 6) для методических указаний ГУАП (Кафедра № 3).
+Генератор векторных PDF-схем (Рис. 3, 4, 5, 6, 8) для методических указаний ГУАП (Кафедра № 3).
 
 Выходные файлы (в zanyatiya/img/):
   - mu_fig3_pitch_closing.pdf  (172 x 66 мм) — Рис. 3. Семь минут защиты: восемь слайдов, время и критерии бланка жюри
-  - mu_fig4_grants_budget.pdf  (172 x 74 мм) — Рис. 4. Карта грантовых программ и смета «Студенческий стартап»
-  - mu_fig6_pert_evm.pdf       (172 x 74 мм) — Рис. 6. Оценка PERT (пакет 1.1) и освоенный объём EVM (нед. 3)
+  - mu_fig4_grants_budget.pdf  (172 x 74 мм) — Рис. 6. Карта грантовых программ и смета «Студенческий стартап»
+  - mu_fig_pitch_wireframes.pdf (172 x 72 мм) — Рис. 4. Каркасы восьми слайдов защиты
+  - mu_fig_slide_patterns.pdf  (172 x 56 мм) — Рис. 5. Десять приёмов организации информации на слайде
+  - mu_fig6_pert_evm.pdf       (172 x 74 мм) — Рис. 8. Оценка PERT (пакет 1.1) и освоенный объём EVM (нед. 3)
 
 Стандарты:
   - Палитра строго по tools/marp/guap-brand/BRAND.md (без accent3 #00BEF3 на белом).
@@ -574,11 +576,255 @@ def build_fig6() -> Path:
     return out
 
 
+# ===========================================================================
+# РИС. 4. Каркасы восьми слайдов защиты: где что лежит, без данных
+# ===========================================================================
+GREY = tint(DK2, 0.10)
+GREY_EC = tint(DK2, 0.45)
+KEY_FC = tint(BLUE, 0.22)
+
+# (x, y, w, h) в долях слайда; kind: "t" заголовок, "g" вспомогательный, "k" главный элемент, "d" тёмная плашка
+WIREFRAMES = [
+    ("1", "Титул и команда", [
+        (0.05, 0.82, 0.22, 0.12, "логотип", "g"), (0.05, 0.50, 0.55, 0.20, "название проекта", "k"),
+        (0.05, 0.34, 0.55, 0.12, "что это и для кого", "g"), (0.05, 0.10, 0.55, 0.20, "команда: роли", "g"),
+        (0.66, 0.10, 0.29, 0.60, "фото\nпродукта", "g")]),
+    ("2", "Проблема и для кого", [
+        (0.05, 0.84, 0.50, 0.08, "заголовок", "t"), (0.05, 0.68, 0.90, 0.12, "проблема одной фразой", "g"),
+        (0.05, 0.28, 0.40, 0.34, "цифра\nили факт", "k"), (0.05, 0.08, 0.40, 0.14, "откуда цифра", "g"),
+        (0.52, 0.08, 0.43, 0.54, "для кого:\nкто, где, что\nделает сейчас", "g")]),
+    ("3", "Цель и границы", [
+        (0.05, 0.84, 0.50, 0.08, "заголовок", "t"), (0.05, 0.52, 0.90, 0.24, "цель из паспорта:\nчисло и срок", "k"),
+        (0.05, 0.10, 0.43, 0.36, "делаем", "g"), (0.52, 0.10, 0.43, 0.36, "не делаем", "g")]),
+    ("4", "Решение и аналоги", [
+        (0.05, 0.84, 0.50, 0.08, "заголовок", "t"), (0.05, 0.52, 0.25, 0.22, "часть 1", "k"),
+        (0.375, 0.52, 0.25, 0.22, "часть 2", "k"), (0.70, 0.52, 0.25, 0.22, "часть 3", "k"),
+        (0.05, 0.10, 0.90, 0.34, "аналоги: чем хороши,\nчего не хватает;\nсвоя строка выделена", "g")]),
+    ("5", "Результат и проверка", [
+        (0.05, 0.84, 0.50, 0.08, "заголовок", "t"), (0.05, 0.68, 0.90, 0.12, "вывод с числом", "g"),
+        (0.05, 0.08, 0.52, 0.54, "главный график\nс допуском", "k"),
+        (0.62, 0.08, 0.33, 0.54, "критерий →\nфакт →\nда / нет", "g")]),
+    ("6", "Проба на пользователях", [
+        (0.05, 0.84, 0.50, 0.08, "заголовок", "t"), (0.05, 0.42, 0.27, 0.32, "сколько\nчеловек", "k"),
+        (0.365, 0.42, 0.27, 0.32, "что\nзаметили", "k"), (0.68, 0.42, 0.27, 0.32, "сколько\nпросьб", "k"),
+        (0.05, 0.10, 0.90, 0.24, "слова пользователя → что изменили", "g")]),
+    ("7", "Трудности", [
+        (0.05, 0.84, 0.50, 0.08, "заголовок", "t"), (0.05, 0.36, 0.90, 0.40, "отклонение → причина →\nрешение", "k"),
+        (0.05, 0.10, 0.43, 0.18, "что сократили", "g"), (0.52, 0.10, 0.43, 0.18, "что сохранили", "g")]),
+    ("8", "Опыт и развитие", [
+        (0.05, 0.84, 0.50, 0.08, "заголовок", "t"), (0.05, 0.38, 0.43, 0.38, "три урока", "g"),
+        (0.52, 0.38, 0.43, 0.38, "следующий\nшаг", "g"), (0.05, 0.10, 0.90, 0.22, "итог одной фразой", "d")]),
+]
+
+
+def _slide_frame(ax, x, y, w, h):
+    ax.add_patch(Rectangle((x, y), w, h, fc=WHITE, ec=DK2, lw=0.8, zorder=1))
+
+
+def _wire_block(ax, x, y, w, h, fx, fy, fw, fh, label, kind, fs=5.3):
+    bx, by, bw, bh = x + fx * w, y + fy * h, fw * w, fh * h
+    if kind == "t":
+        ax.add_patch(Rectangle((bx, by), bw, bh, fc=tint(BLUE, 0.55), ec="none", zorder=2))
+        ax.text(bx + 0.8, by + bh / 2, label, fontsize=fs, color=WHITE, va="center", ha="left", zorder=3)
+        return
+    fc, ec, tc, lw, hatch = {
+        "g": (GREY, GREY_EC, DK2, 0.5, None),
+        "k": (KEY_FC, BLUE, DK2, 1.0, None),
+        "d": (DK2, DK2, WHITE, 0.5, None),
+    }[kind]
+    ax.add_patch(Rectangle((bx, by), bw, bh, fc=fc, ec=ec, lw=lw, hatch=hatch, zorder=2))
+    ax.text(bx + bw / 2, by + bh / 2, label, fontsize=fs, color=tc, va="center", ha="center",
+            linespacing=1.1, zorder=3, fontweight="bold" if kind == "k" else "normal")
+
+
+def build_fig_wireframes() -> Path:
+    W, H = 172.0, 72.0
+    fig = plt.figure(figsize=(W * MM, H * MM), dpi=300)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+    cols, gap = 4, 4.0
+    cw = (W - 2 - gap * (cols - 1)) / cols
+    chh = cw * 9 / 16
+    for k, (n, title, blocks) in enumerate(WIREFRAMES):
+        r, c = divmod(k, cols)
+        x = 1 + c * (cw + gap)
+        y = H - 7.5 - (r + 1) * chh - r * 11.5
+        ax.text(x, y + chh + 2.4, f"{n} · {title}", fontsize=7.4, fontweight="bold", color=DK2, va="center")
+        _slide_frame(ax, x, y, cw, chh)
+        for b in blocks:
+            _wire_block(ax, x, y, cw, chh, *b)
+    # легенда
+    ly = 3.0
+    ax.add_patch(Rectangle((1, ly - 1.6), 6, 3.2, fc=KEY_FC, ec=BLUE, lw=1.0))
+    ax.text(8.5, ly, "главный элемент — на него жюри смотрит первым", fontsize=7, va="center", color=DK2)
+    ax.add_patch(Rectangle((78, ly - 1.6), 6, 3.2, fc=GREY, ec=GREY_EC, lw=0.5))
+    ax.text(85.5, ly, "вспомогательный элемент", fontsize=7, va="center", color=DK2)
+    ax.add_patch(Rectangle((122, ly - 1.6), 6, 3.2, fc=tint(BLUE, 0.55), ec="none"))
+    ax.text(129.5, ly, "заголовок — название слайда", fontsize=7, va="center", color=DK2)
+    out = IMG_DIR / "mu_fig_pitch_wireframes.pdf"
+    fig.savefig(out, format="pdf", bbox_inches=None)
+    plt.close(fig)
+    return out
+
+
+# ===========================================================================
+# РИС. 5. Десять приёмов организации информации на слайде (данные горшка)
+# ===========================================================================
+def _mini_title(ax, x, y, w, h, text_):
+    ax.add_patch(Rectangle((x + 0.05 * w, y + 0.84 * h), 0.64 * w, 0.09 * h, fc=tint(BLUE, 0.55), ec="none", zorder=2))
+    ax.text(x + 0.05 * w + 0.6, y + 0.885 * h, text_, fontsize=4.8, color=WHITE, va="center", zorder=3)
+
+
+def _p_number(ax, x, y, w, h):
+    _mini_title(ax, x, y, w, h, "Проблема")
+    ax.text(x + 0.08 * w, y + 0.46 * h, "4 из 5", fontsize=15, fontweight="bold", color=BLUE, va="center")
+    ax.text(x + 0.08 * w, y + 0.15 * h, "владельцев поливают на ощупь", fontsize=5.0, color=DK2, va="center")
+
+
+def _p_quote(ax, x, y, w, h):
+    _mini_title(ax, x, y, w, h, "Проба")
+    ax.text(x + 0.07 * w, y + 0.52 * h, "«Светодиод\nпочти не видно»", fontsize=6.6, style="italic", color=DK2,
+            va="center", linespacing=1.1)
+    ax.text(x + 0.07 * w, y + 0.15 * h, "→ яркость увеличили", fontsize=5.4, fontweight="bold", color=BLUE, va="center")
+
+
+def _p_two_cols(ax, x, y, w, h):
+    _mini_title(ax, x, y, w, h, "Границы")
+    for k, (lab, col) in enumerate([("делаем", GREEN), ("не делаем", RED)]):
+        bx = x + (0.05 + k * 0.47) * w
+        ax.add_patch(Rectangle((bx, y + 0.58 * h), 0.43 * w, 0.14 * h, fc=col, ec="none", zorder=2))
+        ax.text(bx + 0.6, y + 0.65 * h, lab, fontsize=5.0, color=WHITE, fontweight="bold", va="center", zorder=3)
+        ax.add_patch(Rectangle((bx, y + 0.08 * h), 0.43 * w, 0.50 * h, fc=WHITE, ec=col, lw=0.7, hatch=None if k == 0 else "////", zorder=1))
+        for j in range(3):
+            ax.plot([bx + 1.0, bx + 0.43 * w - 1.5], [y + (0.47 - j * 0.13) * h] * 2, color=GREY_EC, lw=0.9, zorder=3)
+
+
+def _p_chain(ax, x, y, w, h):
+    _mini_title(ax, x, y, w, h, "Решение")
+    labs = ["датчик", "плата", "свето-\nдиоды"]
+    bw = 0.25 * w
+    for k, lab in enumerate(labs):
+        bx = x + (0.05 + k * 0.325) * w
+        ax.add_patch(Rectangle((bx, y + 0.28 * h), bw, 0.32 * h, fc=BLUE if k == 1 else KEY_FC, ec=BLUE, lw=0.7, zorder=2))
+        ax.text(bx + bw / 2, y + 0.44 * h, lab, fontsize=4.6, linespacing=1.0, color=WHITE if k == 1 else DK2, ha="center", va="center", zorder=3)
+        if k < 2:
+            ax.annotate("", xy=(bx + bw + 0.075 * w - 0.3, y + 0.44 * h), xytext=(bx + bw + 0.3, y + 0.44 * h),
+                        arrowprops=dict(arrowstyle="-|>", color=DK2, lw=0.7, mutation_scale=5), zorder=3)
+
+
+def _p_compare(ax, x, y, w, h):
+    _mini_title(ax, x, y, w, h, "Аналоги")
+    rows = ["на ощупь", "влагомер", "автополив", "наш прототип"]
+    rh = 0.17 * h
+    for k, lab in enumerate(rows):
+        ry = y + 0.68 * h - (k + 1) * rh
+        own = k == 3
+        ax.add_patch(Rectangle((x + 0.05 * w, ry), 0.9 * w, rh, fc=KEY_FC if own else (GREY if k % 2 else WHITE),
+                               ec=GREY_EC, lw=0.4, zorder=2))
+        ax.text(x + 0.07 * w, ry + rh / 2, lab, fontsize=4.6, color=DK2, va="center", fontweight="bold" if own else "normal", zorder=3)
+        for cx in (0.42, 0.68):
+            ax.plot([x + cx * w] * 2, [ry, ry + rh], color=GREY_EC, lw=0.4, zorder=3)
+            ax.plot([x + (cx + 0.04) * w, x + (cx + 0.2) * w], [ry + rh / 2] * 2, color=GREY_EC, lw=0.8, zorder=3)
+
+
+def _p_chart(ax, x, y, w, h):
+    _mini_title(ax, x, y, w, h, "Точность датчика")
+    dev = [4, 6, 3, 7, 5, 8, 13, 6, 4, 5]
+    bx0, bw = x + 0.08 * w, 0.84 * w / 10
+    base, sc = y + 0.08 * h, 0.55 * h / 14
+    for k, d in enumerate(dev):
+        bad = d > 10
+        ax.add_patch(Rectangle((bx0 + k * bw + bw * 0.18, base), bw * 0.64, d * sc, fc=RED if bad else BLUE,
+                               ec=DK2, lw=0.3, hatch="/////" if bad else None, zorder=2))
+    ax.plot([bx0, bx0 + 10 * bw], [base + 10 * sc] * 2, color=DK2, lw=0.7, ls="--", zorder=3)
+    ax.text(bx0, base + 10 * sc + 0.7, "допуск 10 %", fontsize=4.4, color=DK2, ha="left", va="bottom", zorder=3)
+
+
+def _p_criteria(ax, x, y, w, h):
+    _mini_title(ax, x, y, w, h, "Критерии приёмки")
+    marks = [("нет", RED), ("да", GREEN), ("да", GREEN), ("да", GREEN)]
+    rh = 0.17 * h
+    for k, (m, col) in enumerate(marks):
+        ry = y + 0.72 * h - (k + 1) * rh
+        ax.add_patch(Rectangle((x + 0.05 * w, ry), 0.9 * w, rh, fc=GREY if k % 2 else WHITE, ec=GREY_EC, lw=0.4, zorder=2))
+        ax.plot([x + 0.09 * w, x + 0.45 * w], [ry + rh / 2] * 2, color=GREY_EC, lw=0.9, zorder=3)
+        ax.plot([x + 0.52 * w, x + 0.72 * w], [ry + rh / 2] * 2, color=GREY_EC, lw=0.9, zorder=3)
+        ax.text(x + 0.85 * w, ry + rh / 2, m, fontsize=5.0, color=col, fontweight="bold", ha="center", va="center", zorder=3)
+
+
+def _p_plan_fact(ax, x, y, w, h):
+    _mini_title(ax, x, y, w, h, "План против факта")
+    rows = [("датчик", 0.0, 0.25), ("калибровка", 0.25, 0.25), ("проба", 0.5, 0.25)]
+    gx, gw = x + 0.36 * w, 0.58 * w
+    for k, (lab, st, ln) in enumerate(rows):
+        ry = y + 0.62 * h - k * 0.2 * h
+        ax.text(x + 0.05 * w, ry, lab, fontsize=4.6, color=DK2, va="center")
+        ax.add_patch(Rectangle((gx + st * gw, ry + 0.01 * h), ln * gw, 0.06 * h, fc=WHITE, ec=DK2, lw=0.5, zorder=2))
+        shift = 0.125 if k < 2 else 0.25
+        ax.add_patch(Rectangle((gx + (st + (shift if k else 0)) * gw, ry - 0.07 * h), (ln + (0.125 if k == 0 else 0)) * gw * (0.5 if k == 2 else 1),
+                               0.06 * h, fc=ORANGE if k < 2 else BLUE, ec=DK2, lw=0.3, hatch="////" if k < 2 else None, zorder=2))
+    ax.text(x + 0.05 * w, y + 0.06 * h, "□ план   ■ факт", fontsize=4.4, color=DK2, va="center")
+
+
+def _p_photo(ax, x, y, w, h):
+    ax.add_patch(Rectangle((x + 0.05 * w, y + 0.24 * h), 0.9 * w, 0.68 * h, fc=GREY, ec=GREY_EC, lw=0.4, zorder=2))
+    cx, cy = x + 0.5 * w, y + 0.32 * h
+    ax.add_patch(plt.Polygon([(cx - 3.0, cy + 5.0), (cx + 3.0, cy + 5.0), (cx + 2.2, cy), (cx - 2.2, cy)],
+                             fc=tint(DK2, 0.5), ec=DK2, lw=0.4, zorder=3))
+    for dx, dy, r in [(-1.6, 7.0, 1.7), (1.5, 7.4, 1.6), (0.0, 8.6, 1.5)]:
+        ax.add_patch(plt.Circle((cx + dx, cy + dy), r, fc=GREEN, ec=DK2, lw=0.3, zorder=3))
+    ax.add_patch(plt.Circle((cx + 1.6, cy + 2.5), 0.7, fc=RED, ec=WHITE, lw=0.3, zorder=4))
+    ax.text(x + 0.05 * w, y + 0.12 * h, "индикатор виден с двух метров", fontsize=4.8, color=DK2, va="center")
+
+
+def _p_three(ax, x, y, w, h):
+    _mini_title(ax, x, y, w, h, "Чему научились")
+    for k in range(3):
+        ry = y + (0.62 - k * 0.2) * h
+        ax.add_patch(plt.Circle((x + 0.1 * w, ry), 1.3, fc=BLUE, ec="none", zorder=2))
+        ax.text(x + 0.1 * w, ry, str(k + 1), fontsize=4.8, color=WHITE, ha="center", va="center", fontweight="bold", zorder=3)
+        ax.plot([x + 0.18 * w, x + (0.85 - 0.12 * (k % 2)) * w], [ry, ry], color=GREY_EC, lw=1.0, zorder=2)
+
+
+SLIDE_PATTERNS = [
+    ("1. Одно число", _p_number), ("2. Цитата пользователя", _p_quote), ("3. Две колонки", _p_two_cols),
+    ("4. Цепочка", _p_chain), ("5. Таблица сравнения", _p_compare), ("6. График и вывод", _p_chart),
+    ("7. Да / нет по критериям", _p_criteria), ("8. План против факта", _p_plan_fact),
+    ("9. Фото и подпись", _p_photo), ("10. Правило трёх", _p_three),
+]
+
+
+def build_fig_patterns() -> Path:
+    W, H = 172.0, 56.0
+    fig = plt.figure(figsize=(W * MM, H * MM), dpi=300)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+    cols, gap = 5, 3.0
+    cw = (W - 2 - gap * (cols - 1)) / cols
+    chh = cw * 9 / 16
+    for k, (title, draw) in enumerate(SLIDE_PATTERNS):
+        r, c = divmod(k, cols)
+        x = 1 + c * (cw + gap)
+        y = H - 6.0 - (r + 1) * chh - r * 9.5
+        ax.text(x, y + chh + 2.2, title, fontsize=6.8, fontweight="bold", color=DK2, va="center")
+        _slide_frame(ax, x, y, cw, chh)
+        draw(ax, x, y, cw, chh)
+    out = IMG_DIR / "mu_fig_slide_patterns.pdf"
+    fig.savefig(out, format="pdf", bbox_inches=None)
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     """Без аргументов — все рисунки; с аргументами — только названные: fig3 fig4 fig6."""
     import sys
     configure_rc()
-    builders = {"fig3": build_fig3, "fig4": build_fig4, "fig6": build_fig6}
+    builders = {"fig3": build_fig3, "fig4": build_fig4, "fig6": build_fig6,
+                "wire": build_fig_wireframes, "patterns": build_fig_patterns}
     names = sys.argv[1:] or list(builders)
     paths = [builders[n]() for n in names]
     for p in paths:

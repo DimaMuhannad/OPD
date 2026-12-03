@@ -224,7 +224,7 @@ def build_fig4() -> Path:
 
     canvas.plot([83.4, 83.4], [2.5, 72.0], color=tint(DK2, 0.22), lw=0.75, ls="-")
 
-    canvas.text(85.2, 71.2, "Б. Смета «умного горшка» (1 000 тыс. ₽)",
+    canvas.text(85.2, 71.2, "Б. Условный пример структуры сметы, доли",
                 fontsize=8.6, fontweight="bold", color=DK2, va="center", ha="left")
     canvas.plot([85.2, 170.5], [69.0, 69.0], color=tint(GREEN, 0.40), lw=0.7)
 
@@ -245,10 +245,10 @@ def build_fig4() -> Path:
          "РНФ", "фундамент. наука", False),
 
         (3.45, 4.75, 5.45, 2.25, tint(ORANGE, 0.13), ORANGE, "--", "...",  "^", -1.92,
-         "ФСИ «УМНИК»", "500 тыс. ₽ · УГТ 2→4", False),
+         "ФСИ «УМНИК»", "прикладная НИР", False),
 
         (5.05, 1.40, 4.80, 2.95, tint(GREEN, 0.11),  GREEN,  "-",  "\\\\", "s", -2.02,
-         "ФСИ «Студ. стартап»", "1 млн ₽ · создание ООО", True),
+         "ФСИ «Студ. стартап»", "создание компании", True),
 
         (0.20, 0.35, 4.65, 2.65, tint(RED, 0.09),    RED,    "-.", "++",   "D", -1.92,
          "ФПГ / Росмолодёжь", "соц. эффект · Вектор Б", False),
@@ -309,16 +309,16 @@ def build_fig4() -> Path:
     ax1.set_ylabel("Фундаментальная научная новизна", fontsize=7.9, fontweight="bold", labelpad=2.2)
 
     # -----------------------------------------------------------------------
-    # ПРАВАЯ ПАНЕЛЬ (52 %): Горизонтальная столбчатая диаграмма сметы (1 000 тыс. ₽)
+    # ПРАВАЯ ПАНЕЛЬ (52 %): условная структура сметы в долях (без сумм: гранты без чисел, 03.12)
     # -----------------------------------------------------------------------
     ax2 = fig.add_axes(mm_rect(W, H, 111.8, 13.5, 57.8, 52.0))
     ax2.set_facecolor(WHITE)
 
     items = [
         ("Оплата труда\n(с взносами)",     540, 54, tint(BLUE, 0.18),   BLUE,   "///",  "-",  1.15),
-        ("Услуги: платы,\nкорпуса, тесты", 200, 20, tint(GREEN, 0.16),  GREEN,  "...",  "-",  1.15),
-        ("Комплектующие\n(20 узлов)",      180, 18, tint(ORANGE, 0.18), ORANGE, "\\\\", "--", 1.15),
-        ("ООО, ПО\nи прочее",               80,  8, tint(DK2, 0.11),    DK2,    None,   "-",  1.15),
+        ("Изготовление\nи испытания", 200, 20, tint(GREEN, 0.16),  GREEN,  "...",  "-",  1.15),
+        ("Материалы\n(опытная партия)", 180, 18, tint(ORANGE, 0.18), ORANGE, "\\\\", "--", 1.15),
+        ("ПО, доставка\nи прочее",       80,  8, tint(DK2, 0.11),    DK2,    None,   "-",  1.15),
     ]
 
     y_pos = np.arange(len(items))[::-1]
@@ -337,7 +337,7 @@ def build_fig4() -> Path:
             ax2.barh(yp, val, height=bar_h, facecolor="none", edgecolor=ec,
                      linewidth=lw, linestyle=ls, zorder=2.5)
 
-        val_txt = f"{val} тыс. ₽ ({pct} %)"
+        val_txt = f"{pct} %"
         if val >= 400:
             ax2.text(
                 val * 0.50, yp, val_txt,
@@ -356,14 +356,14 @@ def build_fig4() -> Path:
     ax2.set_yticklabels([it[0] for it in items], fontsize=7.9, color=DK2)
     ax2.tick_params(axis="y", length=0, pad=3.5)
     ax2.set_xticks([0, 200, 400, 600])
-    ax2.set_xticklabels(["0", "200", "400", "600"], fontsize=7.9)
+    ax2.set_xticklabels(["0", "20", "40", "60"], fontsize=7.9)
     ax2.tick_params(axis="x", length=2.5, pad=2.0)
-    ax2.set_xlabel("Сумма статьи сметы, тыс. ₽", fontsize=7.9, fontweight="bold", labelpad=3.0)
+    ax2.set_xlabel("Доля статьи в смете, %", fontsize=7.9, fontweight="bold", labelpad=3.0)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
     ax2.text(
-        605, 0.0, "Итого:\n1 000 тыс. ₽\n(100 %)",
+        605, 0.0, "Итого:\n100 %",
         fontsize=7.8, fontweight="bold", color=DK2, ha="right", va="center",
         bbox=dict(boxstyle="round,pad=0.28", fc=tint(BLUE, 0.09), ec=BLUE, lw=0.85),
         zorder=5,
@@ -456,13 +456,13 @@ def build_fig6() -> Path:
         zorder=5,
     )
 
-    # Факт (риск 2): 10 дн. — тонкая аккуратная стрелка (mutation_scale=9.5!)
-    y10 = pert_pdf(10.0)
-    ax1.plot([10.0, 10.0], [0.0, y10 + 0.026], color=RED, lw=1.7, ls="-.", zorder=3.3)
-    ax1.scatter([10.0], [y10], s=36, marker="D", facecolor=RED, edgecolor=WHITE, lw=0.65, zorder=4.5)
+    # Факт: 12 дн. — датчик пришёл на неделю позже плана (канон горшка, 03.12)
+    y12 = pert_pdf(12.0)
+    ax1.plot([12.0, 12.0], [0.0, y12 + 0.026], color=RED, lw=1.7, ls="-.", zorder=3.3)
+    ax1.scatter([12.0], [y12], s=36, marker="D", facecolor=RED, edgecolor=WHITE, lw=0.65, zorder=4.5)
     ax1.annotate(
-        "Факт (риск 2): 10 дн.\n(граница tₑ + 2σ)",
-        xy=(10.12, y10 + 0.006), xytext=(12.05, 0.104),
+        "Факт: 12 дн.\n(на неделю позже плана)",
+        xy=(12.12, y12 + 0.006), xytext=(12.05, 0.104),
         ha="center", va="center", fontsize=7.6, fontweight="bold", color=DK2,
         bbox=dict(boxstyle="round,pad=0.22", fc=WHITE, ec=RED, lw=0.85, ls="--"),
         arrowprops=dict(arrowstyle="-|>", mutation_scale=9.5, color=RED, lw=1.1,

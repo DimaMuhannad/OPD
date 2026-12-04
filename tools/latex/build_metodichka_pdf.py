@@ -64,7 +64,7 @@ FIGURES = {
 }
 
 PREAMBLE = r"""\documentclass[10pt,a4paper]{article}
-\usepackage[a4paper,top=13mm,bottom=14mm,left=13mm,right=13mm,headheight=13pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage[a4paper,top=15mm,bottom=15mm,left=13mm,right=13mm,footskip=7mm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{fontspec}
 \usepackage{polyglossia}
@@ -101,7 +101,6 @@ PREAMBLE = r"""\documentclass[10pt,a4paper]{article}
 \usepackage{colortbl}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
-\usepackage{lastpage}
 \usepackage{needspace}
 \usepackage{xurl}
 \usepackage[hidelinks,unicode]{hyperref}
@@ -140,26 +139,12 @@ PREAMBLE = r"""\documentclass[10pt,a4paper]{article}
   {}{0pt}{}
 \titlespacing*{\subsection}{0pt}{7pt}{3pt}
 
-% Колонтитулы
+% Без колонтитулов: только номер страницы внизу по центру
 \pagestyle{fancy}
 \fancyhf{}
-\renewcommand{\headrulewidth}{0.35pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\footrulewidth}{0.35pt}
-\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \footrulewidth\hfill}}
-\fancyhead[L]{\footnotesize\color{muted}ГУАП $\cdot$ ФПТИ $\cdot$ Кафедра физики (№ 3)}
-\fancyhead[R]{\footnotesize\color{muted}Методические указания по проектной деятельности}
-\fancyfoot[L]{\footnotesize\color{muted}Самостоятельная работа и подготовка к защите (03.03.01)}
-\fancyfoot[R]{\footnotesize\color{muted}Стр.\ \thepage\ из \pageref{LastPage}}
-
-\fancypagestyle{firstpage}{
-  \fancyhf{}
-  \renewcommand{\headrulewidth}{0pt}
-  \renewcommand{\footrulewidth}{0.35pt}
-  \renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \footrulewidth\hfill}}
-  \fancyfoot[L]{\footnotesize\color{muted}ГУАП $\cdot$ ФПТИ $\cdot$ Кафедра физики (№ 3) $\cdot$ 03.03.01}
-  \fancyfoot[R]{\footnotesize\color{muted}Стр.\ \thepage\ из \pageref{LastPage}}
-}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
 
 % Врезки tcolorbox
 \newtcolorbox{annotbox}{
@@ -403,7 +388,6 @@ def convert_markdown_to_tex(md_text: str) -> str:
         i += 1
 
     # Титульная шапка документа (стр. 1)
-    body.append(r"\thispagestyle{firstpage}")
     body.append(r"\noindent{\footnotesize\color{muted}\textbf{" + md_inline(header_meta) + r"}}\par")
     body.append(r"\vspace{1pt}{\small\itshape\color{guapblue}" + md_inline(header_sub) + r"}\par")
     body.append(r"\vspace{4pt}{\Large\bfseries\color{guapink}" + md_inline(doc_title) + r"}\par")

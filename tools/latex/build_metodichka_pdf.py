@@ -298,6 +298,30 @@ def choose_col_specs(rows: list[list[str]], long: bool = False) -> tuple[str, li
         return specs, mm_widths
 
 
+def is_lead_in(tex: str) -> bool:
+    """Вводная строка к таблице или списку: кончается двоеточием или это короткая жирная строка."""
+    return tex.endswith(":\\par") or (
+        tex.startswith("\\textbf{") and tex.endswith("\\par") and len(tex) < 150
+    )
+
+
+def keep_lead_in_with_list(body: list[str]) -> str:
+    """Вводная строка не остаётся внизу страницы без первого пункта списка.
+
+    Возвращает доп. опцию enumitem: запрет разрыва перед первым пунктом."""
+    if body and is_lead_in(body[-1]):
+        body.append(r"\nopagebreak")
+        return ",beginpenalty=10000"
+    return ""
+
+
+def keep_with_table(body: list[str], table_tex: str) -> None:
+    """Таблица (неразрывный блок) не отрывается от вводной строки; от заголовка её не отрывает titlesec."""
+    if body and is_lead_in(body[-1]):
+        body.append(r"\nopagebreak")
+    body.append(table_tex)
+
+
 def render_table(table_lines: list[str]) -> str:
     rows: list[list[str]] = []
     for line in table_lines:
@@ -332,7 +356,7 @@ def render_table(table_lines: list[str]) -> str:
             out.append(rf"{row_tex} \\\hline")
         out.append(r"\end{longtable}}")
     else:
-        out.append(r"\needspace{6\baselineskip}")
+        # Короткая таблица — неразрывный блок; от заголовка её не отрывает titlesec, от вводной строки — \nopagebreak
         out.append(r"\vspace{2pt}{\small\setlength{\tabcolsep}{2.1mm}\noindent")
         out.append(rf"\begin{{tabular}}{{{specs}}}\hline")
         out.append(rf"\rowcolor{{tintblue}} {hdr_cells} \\\hline")
@@ -450,7 +474,7 @@ def convert_markdown_to_tex(md_text: str) -> str:
             while i < n and lines[i].strip().startswith("|"):
                 t_lines.append(lines[i])
                 i += 1
-            body.append(render_table(t_lines))
+            keep_with_table(body, render_table(t_lines))
             continue
 
         # Чек-лист (- [ ] ...)
@@ -459,7 +483,8 @@ def convert_markdown_to_tex(md_text: str) -> str:
             while i < n and lines[i].strip().startswith("- [ ] "):
                 items.append(lines[i].strip()[6:].strip())
                 i += 1
-            body.append(r"\begin{itemize}[leftmargin=5mm,itemsep=1.5pt,topsep=2pt,parsep=0pt,label={}]")
+            opt = keep_lead_in_with_list(body)
+            body.append(r"\begin{itemize}[leftmargin=5mm,itemsep=1.5pt,topsep=2pt,parsep=0pt,label={}" + opt + "]")
             for it in items:
                 body.append(rf"  \item \checkbox {md_inline(it)}")
             body.append(r"\end{itemize}")
@@ -471,7 +496,8 @@ def convert_markdown_to_tex(md_text: str) -> str:
             while i < n and lines[i].strip().startswith("- ") and not lines[i].strip().startswith("- [ ] "):
                 items.append(lines[i].strip()[2:].strip())
                 i += 1
-            body.append(r"\begin{itemize}[leftmargin=5.5mm,itemsep=1.5pt,topsep=2pt,parsep=0pt]")
+            opt = keep_lead_in_with_list(body)
+            body.append(r"\begin{itemize}[leftmargin=5.5mm,itemsep=1.5pt,topsep=2pt,parsep=0pt" + opt + "]")
             for it in items:
                 body.append(rf"  \item {md_inline(it)}")
             body.append(r"\end{itemize}")
@@ -483,7 +509,8 @@ def convert_markdown_to_tex(md_text: str) -> str:
             while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
                 items.append(re.sub(r"^\d+\.\s+", "", lines[i].strip()))
                 i += 1
-            body.append(r"\begin{enumerate}[leftmargin=6.5mm,itemsep=1.5pt,topsep=2pt,parsep=0pt]")
+            opt = keep_lead_in_with_list(body)
+            body.append(r"\begin{enumerate}[leftmargin=6.5mm,itemsep=1.5pt,topsep=2pt,parsep=0pt" + opt + "]")
             for it in items:
                 body.append(rf"  \item {md_inline(it)}")
             body.append(r"\end{enumerate}")

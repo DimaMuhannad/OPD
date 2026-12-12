@@ -6,7 +6,8 @@ telegram_publish.py
 
 НАСТРОЙКА
 1. Бот создан через @BotFather, добавлен администратором в обе группы.
-2. Токен — только в переменной окружения TG_BOT_TOKEN (в код и в вывод не попадает).
+2. Токен — только в переменной окружения TG_BOT_TOKEN или TELEGRAM_BOT_TOKEN
+   (в код и в вывод не попадает).
 3. ID групп и тем — в groups.json рядом со скриптом (не секрет). Узнать их:
        python3 telegram_publish.py updates
    (перед этим написать что-нибудь в каждую тему — бот видит только новые
@@ -52,7 +53,7 @@ from pathlib import Path
 import requests
 
 # ── НАСТРОЙКИ ────────────────────────────────────────────────────────────
-BOT_TOKEN = os.environ.get("TG_BOT_TOKEN", "")
+BOT_TOKEN = os.environ.get("TG_BOT_TOKEN") or os.environ.get("TELEGRAM_BOT_TOKEN", "")
 CHAT_ID = os.environ.get("TG_CHAT_ID", "")  # группа по умолчанию, например -1001234567890
 
 API_URL = f"https://api.telegram.org/bot{BOT_TOKEN}"
@@ -172,7 +173,7 @@ def message_link(chat_id, thread_id, message_id) -> str:
 
 def _call(method: str, **kwargs):
     if not BOT_TOKEN:
-        sys.exit("Не задана переменная окружения TG_BOT_TOKEN.")
+        sys.exit("Не задан токен бота: переменная окружения TG_BOT_TOKEN или TELEGRAM_BOT_TOKEN.")
     try:
         resp = requests.post(f"{API_URL}/{method}", timeout=60, **kwargs)
         data = resp.json()

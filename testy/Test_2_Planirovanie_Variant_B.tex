@@ -1,0 +1,227 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[a4paper,top=12mm,bottom=12mm,left=13mm,right=13mm]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+
+\definecolor{guapblue}{HTML}{005AAA}
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{muted}{HTML}{475569}
+\definecolor{rulegray}{HTML}{94A3B8}
+\definecolor{tint}{HTML}{F1F5F9}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \footrulewidth\hfill}}
+\newcommand{\testfooter}[2]{%
+  \fancyfoot[L]{\footnotesize\color{muted}ГУАП $\cdot$ Кафедра № 3 $\cdot$ Тест 2 «Планирование и контроль» $\cdot$ #1}%
+  \fancyfoot[R]{\footnotesize\color{muted}Стр.\ \thepage\ из #2}%
+}
+
+\newcommand{\sectionbar}[1]{%
+  \vspace{3.5pt}%
+  \noindent\colorbox{tint}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\textbf{\color{guapblue}#1}}}%
+  \vspace{2pt}\par%
+}
+
+\newcommand{\checkbox}{\raisebox{-0.2ex}{\large$\square$}\hspace{3pt}}
+
+\begin{document}
+\color{ink}
+\testfooter{Вариант Б}{2}
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+  {\footnotesize\color{muted}ГУАП $\cdot$ Кафедра № 3 $\cdot$ курс проектной деятельности} & {\footnotesize\color{muted}\textbf{Вариант Б}} \\
+  {\large\textbf{\color{guapblue}ТЕСТ 2. Планирование и контроль}} & {\footnotesize\color{ink}15 мин $\cdot$ макс.\ 30 б $\cdot$ зачтено от 15} \\
+\end{tabularx}
+\vspace{1pt}{\footnotesize\color{muted}Без конспектов и телефонов. Перевод в БРС: баллы $\div$ 3 (макс.\ 10).}\par
+\vspace{3pt}
+\noindent\begin{tabularx}{\textwidth}{@{}p{76mm}p{42mm}X@{}}\textbf{ФИО:} \hrulefill & \textbf{Группа:} \hrulefill & \textbf{Команда:} \hrulefill\end{tabularx}\par
+\sectionbar{Часть 1. Выберите один ответ и обведите букву (№ 1–14, по 1 баллу)}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{1.} Что такое критический путь в календарном плане проекта?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} Цепочка технически самых сложных пакетов проекта, требующих наибольшей квалификации
+  \item \textbf{б)} Перечень пакетов работ, за выполнение которых лично отвечает лидер проектной команды
+  \item \textbf{в)} Самая длинная цепочка зависимых пакетов: её длина задаёт срок проекта, запаса времени у неё нет
+  \item \textbf{г)} Набор пакетов работ, в которых команда выявила наибольшее количество красных рисков
+\end{itemize}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{2.} Работа по плану началась, и в команде пошли споры: кто сколько делает и чья идея лучше. Какая это стадия развития команды по Такману?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} Шторм
+  \item \textbf{б)} Формирование
+  \item \textbf{в)} Нормирование
+  \item \textbf{г)} Функционирование
+\end{itemize}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{3.} Когда пакет работ в WBS (иерархической структуре работ) дальше дробить не нужно?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} Когда название пакета целиком помещается в одну ячейку таблицы на листе А4
+  \item \textbf{б)} Когда понятно, что предъявить, кто один отвечает и сколько времени он займёт
+  \item \textbf{в)} Когда вся команда согласна, что этот пакет важен для итоговой защиты проекта
+  \item \textbf{г)} Когда на выполнение пакета выделены отдельные средства из бюджета проекта
+\end{itemize}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{4.} Для риска «если технический эксперт заболеет, то пайка встанет» команда решила: лидер паяет вместе с экспертом с первой недели. Какой это ответ на риск?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} Избежать
+  \item \textbf{б)} Передать
+  \item \textbf{в)} Принять
+  \item \textbf{г)} Снизить
+\end{itemize}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{5.} Что такое содержание проекта (project scope) в терминах PMBOK?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} Работа, которую нужно выполнить, чтобы получить продукт, услугу или результат с заданными характеристиками
+  \item \textbf{б)} Характеристики и функции готового продукта, который получит заказчик по итогам проекта
+  \item \textbf{в)} Список всех участников проектной команды, их ролей и зон ответственности по пакетам
+  \item \textbf{г)} Календарные сроки и ключевые вехи, в которые проект должен быть полностью закончен
+\end{itemize}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{6.} Пакет на критическом пути опоздал на неделю, буфера (резерва времени) перед защитой больше нет. Что делает команда?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} Держит прежний план и ничего не меняет в документах, чтобы не путать команду
+  \item \textbf{б)} Переносит дату итоговой защиты проекта на одну неделю вперёд, сохраняя содержание
+  \item \textbf{в)} Ждёт следующую неделю в расчёте на то, что дальнейшие пакеты пойдут быстрее
+  \item \textbf{г)} Меняет план: урезает содержание или перераспределяет ресурсы и правит WBS, Ганта и журнал
+\end{itemize}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{7.} Что из перечисленного может быть элементом WBS проекта умного горшка?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} Влажность почвы на глубине корней видна
+  \item \textbf{б)} Прототип датчика влажности с индикатором
+  \item \textbf{в)} Изучить устройство датчиков влажности почвы
+  \item \textbf{г)} Технический эксперт проектной команды
+\end{itemize}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{8.} Какая формулировка является риском проекта, а не общим беспокойством?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} Если нужного датчика нет в магазине и его везут три недели, то схему не собрать вовремя
+  \item \textbf{б)} Команде может не хватить времени на доработку прототипа перед итоговой защитой
+  \item \textbf{в)} Возможны неожиданные сбои из-за человеческого фактора внутри проектной команды
+  \item \textbf{г)} При проведении лабораторных испытаний могут возникнуть сложности с оборудованием
+\end{itemize}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{9.} Какая из формулировок подходит как центральная проблема дерева проблем?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} Нет мобильного приложения и автоматического датчика для ежедневного учёта полива растений
+  \item \textbf{б)} Нужно установить цифровой датчик влажности почвы в горшок с комнатным растением
+  \item \textbf{в)} Владельцы комнатных растений поливают их неправильно, и это заметно, когда растение уже пострадало
+  \item \textbf{г)} Готовые промышленные датчики влажности почвы в магазинах стоят слишком дорого для студентов
+\end{itemize}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{10.} Какая запись в журнале проекта в строке «Сделали» оформлена верно?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} Активно работаем над электрической схемой прототипа вместе с экспертом
+  \item \textbf{б)} Почти закончили отладку программы для контроллера, осталось чуть-чуть
+  \item \textbf{в)} Все запланированные работы текущей недели идут строго по графику
+  \item \textbf{г)} Схема собрана на макетной плате, фото выложено в чате, проверил лидер
+\end{itemize}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{11.} Пакет 2.2 «Циклы полива» ждёт завершения пакетов 1.3 (конец недели 3), 1.4 (конец недели 2) и 2.1 (конец недели 3). С какой недели может начаться 2.2?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} С недели 3
+  \item \textbf{б)} С недели 2
+  \item \textbf{в)} С недели 4
+  \item \textbf{г)} С недели 1, параллельно с ними
+\end{itemize}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{12.} Аналитик может отдавать проекту 5 часов в неделю, до защиты 8 недель. Его пакеты требуют 6, 6, 12 и 10 часов работы. Что верно?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} Кошелёк — 13 часов, пакеты требуют 34 часа: нагрузка не помещается
+  \item \textbf{б)} Кошелёк — 40 часов, пакеты требуют 34 часа: нагрузка помещается
+  \item \textbf{в)} Четыре пакета длятся четыре недели: значит, времени гарантированно хватит
+  \item \textbf{г)} Сравнивать нужно длительность пакетов на диаграмме Ганта с 8 неделями
+\end{itemize}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{13.} В WBS команды нет письменного отчёта и презентации к защите. Какое правило нарушено?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} Правило 100 \%: в WBS входит вся работа проекта
+  \item \textbf{б)} Требование SMART к формулировке цели проекта
+  \item \textbf{в)} Правило «у каждого пакета один ответственный»
+  \item \textbf{г)} Правило «в WBS не ставят даты и порядок работ»
+\end{itemize}
+\needspace{4\baselineskip}
+\vspace{1pt}\textbf{14.} Критический путь проекта составляет 8 недель, до защиты осталось 8 недель. Что команде нужно сделать?\par
+\begin{itemize}[leftmargin=6mm,itemsep=0pt,topsep=0.5pt,parsep=0pt,label={}]
+  \item \textbf{а)} Оставить план без изменений: проект укладывается ровно в срок и ничего менять не нужно
+  \item \textbf{б)} Увеличить запланированное число рабочих часов на каждого участника команды в неделю
+  \item \textbf{в)} Перенести дату итоговой защиты проекта на одну неделю позже, чтобы появился запас
+  \item \textbf{г)} Освободить неделю буфера (резерва времени), например урезав содержание пакета на критическом пути
+\end{itemize}
+\sectionbar{Часть 2. Соответствие, несколько ответов, порядок, расчёт (№ 15–20, 16 баллов)}
+\needspace{6\baselineskip}
+\vspace{1.5pt}\textbf{15.} Соотнесите инструмент планирования с вопросом. Впишите букву (\textbf{А, Б, В} или \textbf{Г}), каждая — один раз. \hfill\textbf{(4 б)}\par
+{\footnotesize\color{muted}А — Дерево проблем   $\cdot$   Б — WBS (иерархическая структура работ)   $\cdot$   В — Диаграмма Ганта   $\cdot$   Г — Кошелёк часов}\vspace{1.5pt}\par
+\begin{tabularx}{\textwidth}{|Y|C{15mm}|}\hline
+\textbf{Вопрос проекта} & \textbf{Буква} \\\hline
+Хватит ли участнику команды личного времени на все его пакеты? & \\\hline
+Из каких проверяемых результатов и пакетов работ состоит проект? & \\\hline
+Что именно болит у пользователя и какие причины к этому приводят? & \\\hline
+Когда закончится проект с учётом зависимостей между работами? & \\\hline
+\end{tabularx}\par
+\needspace{6\baselineskip}
+\vspace{3pt}\textbf{16.} Соотнесите элемент работы команды с его задачей. Впишите букву (\textbf{А, Б, В} или \textbf{Г}), каждая — один раз. \hfill\textbf{(4 б)}\par
+{\footnotesize\color{muted}А — Доводчик (Белбин)   $\cdot$   Б — Аналитик-критик (Белбин)   $\cdot$   В — Запасной по пакету   $\cdot$   Г — Командный договор}\vspace{1.5pt}\par
+\begin{tabularx}{\textwidth}{|Y|C{15mm}|}\hline
+\textbf{Задача в команде} & \textbf{Буква} \\\hline
+Фиксирует пять проверяемых правил связи, сверок и решений до начала споров & \\\hline
+Знает состояние пакета и подхватывает работу, если ответственный заболел & \\\hline
+Вовремя спрашивает «а это точно сработает?» и ищет слабые места решения & \\\hline
+Не даёт бросить пакет на 90 \% и проверяет, что результат действительно готов & \\\hline
+\end{tabularx}\par
+\needspace{7\baselineskip}
+\vspace{3pt}\textbf{17.} Отметьте \textbf{ВСЕ} обязательные элементы, которые команда предъявляет на чекпоинте (контрольной точке). \hfill\textbf{(2 б)}\par
+\begin{itemize}[leftmargin=5.5mm,itemsep=0pt,topsep=1pt,parsep=0pt,label={}]
+  \item \checkbox \textbf{а)} Бухгалтерская смета денежных расходов с кассовыми чеками
+  \item \checkbox \textbf{б)} Журнал проекта с еженедельными записями команды
+  \item \checkbox \textbf{в)} Промежуточный результат проекта, который можно показать
+  \item \checkbox \textbf{г)} Подписанный всеми участниками командный договор
+  \item \checkbox \textbf{д)} Готовый чистовой письменный отчёт и финальная презентация к защите
+  \item \checkbox \textbf{е)} Таблица «план против факта» с отклонениями, причинами и решением
+\end{itemize}
+\needspace{8\baselineskip}
+\vspace{3pt}\noindent\begin{minipage}[t]{0.39\textwidth}
+\textbf{18.} Блоки дерева снизу вверх (1–3). \hfill\mbox{\textbf{(2~б)}}\par\vspace{2pt}
+\begin{tabularx}{\linewidth}{|Y|C{10mm}|}\hline
+\textbf{Блок дерева} & \textbf{№} \\\hline
+Центральная проблема & \\\hline
+Следствия & \\\hline
+Причины & \\\hline
+\end{tabularx}
+\end{minipage}\hfill\begin{minipage}[t]{0.58\textwidth}
+\textbf{19.} Шаги планирования от паспорта (1–5). \hfill\mbox{\textbf{(2~б)}}\par\vspace{2pt}
+\begin{tabularx}{\linewidth}{|Y|C{10mm}|}\hline
+\textbf{Шаг планирования} & \textbf{№} \\\hline
+Диаграмма Ганта и критический путь & \\\hline
+Дерево целей и границы (что не делаем) & \\\hline
+Дерево проблем & \\\hline
+Реестр рисков, кошелёк часов и сборка сводного плана & \\\hline
+WBS (иерархическая структура работ) и пакеты & \\\hline
+\end{tabularx}
+\end{minipage}\par
+\needspace{4\baselineskip}
+\vspace{4pt}\textbf{20.} Пакет на критическом пути по плану должен был закончиться на неделе 3, фактически завершён на неделе 4. Резерв времени (буфер) проекта составлял 2 недели. \hfill\textbf{(2 б)}\par
+\vspace{2pt}\begin{tabularx}{\textwidth}{@{}p{95mm}X@{}}\textbf{а)} Отклонение со знаком ($\text{факт} - \text{план}$): \underline{\hspace{14mm}}\,нед.\ (1 б) & \textbf{б)} Обведите: \ \textbf{держим план} \ / \ \textbf{меняем план} \ (1 б)\end{tabularx}\par
+\end{document}
